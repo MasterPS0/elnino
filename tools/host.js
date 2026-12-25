@@ -37,6 +37,9 @@ const RESPONSE_FLAGS = 0x8580;
 const NXDOMAIN_FLAGS = 0x8183;
 
 const MIME = {
+  '.appcache': 'text/cache-manifest; charset=utf-8',
+  '.gif': 'image/gif',
+  '.jpg': 'image/jpeg',
   '.css': 'text/css; charset=utf-8',
   '.elf': 'application/octet-stream',
   '.html': 'text/html; charset=utf-8',
@@ -274,7 +277,7 @@ const server = https.createServer(
     const stat = fs.statSync(file);
     log(`${req.method} ${pathname} 200 ${path.relative(root, file)}`);
     res.writeHead(200, {
-      'Cache-Control': 'no-store',
+      'Cache-Control': 'no-cache',
       'Content-Length': stat.size,
       'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
     });
